@@ -28,6 +28,7 @@
     "bin",
     "dist",
     "templates",
+    "export-kit",
     "scripts",
     "schema",
     "skills",

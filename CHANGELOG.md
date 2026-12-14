@@ -8,6 +8,7 @@ All notable changes are listed here (Keep a Changelog format, SemVer). While on 
 ## [Unreleased]
 
 ### Added
+- **导出独立小项目** `export <配方> [-o 目录]`：把一个配方导出成可以单独运行的小文件夹，给只需要"打开页面、取数据、返回结果"的其他 skill 用。包含校验过的 `recipe.json`（调用的子配方放进 `recipes/` 并改为按 id 调用，用到的白名单页面脚本一起复制）、`lib/`（从 `dist/` 复制的执行内核：浏览器启动、拟人化输入、每步记录和失败档案）、`run.mjs`（运行一次，stdout 输出 JSON，退出码 0/1/2/3，`--out` 写结果文件）、`login.mjs`（第一次手动登录）和自动生成的 README。登录和运行记录在它自己的 `data/` 里。唯一依赖 patchright，锁定为本工具正在用的确切版本。不包含命令行全集、批量、任务记录、修复补丁、用量提醒、导入登录和配方校验器；断点一律用默认答案。
 - **可选：从自己的 Chrome 导入登录** `import-login <站点|配方>`：把你平时用的 Chrome 里这个网站的 cookie 一次性复制进隔离 profile（默认 `<站点>/default`），之后照常用隔离 profile 跑。只读取你的 Chrome（复制一份临时副本让 Chrome 自己解密，用完删除），只取这个网站的域名（`--domain` 可加登录域名），`--from` 选 Chrome 用户，`--list` 列出。失败时（Chrome 开着锁住文件、Mac 钥匙串被拒、Windows 应用绑定加密、该用户没登录）报 `IMPORT_FAILED` / `IMPORT_EMPTY`（退出码 3）并提示改用 `login`。默认仍推荐手动 `login`。
 - **断点（`ask` 步骤）**：配方可以在中途停下，把问题和数据交给调用它的 Agent 判断（例如"这 30 条帖子里哪些真正相关"），浏览器停在原页面。`run` 以退出码 `4` 结束并打印问题；Agent 用 `browser-recipewright answer <runDir> --value ...` 回答后，同一次运行从这一步接着跑（循环、`if`、`group` 内部也行），记录写在同一个运行目录里。执行器自己从不调用模型。答案格式：`text` `number` `boolean` `choice` `pick`（从列表里挑编号）`json`。
 - `browser-recipewright pending`：列出所有停在断点、等待回答的运行。
@@ -24,6 +25,7 @@ All notable changes are listed here (Keep a Changelog format, SemVer). While on 
 - `browser-recipewright selfcheck`：在自带的本地测试页上用内置配方 `selfcheck/basic` 跑一遍所有核心浏览器操作（输入、选择、勾选、点击、按键、等待、悬停、滚动提取、跳转、返回），并检查输入是否可信、拟人。每项一行通过 / 失败。
 
 ### Changed
+- 运行内核不再加载 zod：运行目录校验（`check-run`、`schema --run-events`）从 `events.ts` 移到 `run-check.ts`，`appendTargets` 移到 `steps.ts`。命令行用法不变。
 - README（中英文）重写：按“配方片段 + Agent 现场编排 + 断点”讲清楚现在的功能，命令按用途分组，补上退出码 4，可视化说明为单独的插件，路线图更新。
 - **默认 profile 统一一条规则**：没写 `-p` 时，所有命令都一样：有配方 → `<配方站点>/default`；`launch --url` → `<网址域名>/default`；否则用当前唯一在运行的浏览器；同时有多个在运行 → 报 `PROFILE_AMBIGUOUS`（退出码 2）让你用 `-p` 指定；都没有 → `<网址域名>/default` 或 `default/default`。选中的 profile 会打印出来。以前 `run` 用 `<站点>/default` 而 `snapshot`/`act` 用 `default/default`，`run --keep-open` 之后再 `snapshot` 会悄悄开一个空浏览器。
 - `dailyCapPerAccount` 不再跳过任务，改为和 `remindAfter` 一样只提醒；计数从按账号 id 改为按 站点+账号（profile）。旧的按 id 计数文件不再读取。

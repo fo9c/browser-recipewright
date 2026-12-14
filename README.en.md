@@ -73,6 +73,7 @@ Needs Google Chrome and Node.js 18.17+. Claude Code: `ln -s "$(pwd)/skills/brows
 - **Isolated profiles**: one Chrome user-data-dir per `<site>/<account>`, separate from your everyday Chrome. One rule picks the profile when `-p` is omitted. `login` lets you log in once by hand (default); optional `import-login` copies one site's cookies from your own Chrome, which is only read, never attached to.
 - **Multi-account batches**: accounts × recipe × per-account params, spacing, skip expired logins, resume; `"parallel": N` browsers at once; results merged into `merged.json` / `merged.csv`; `"remindAfter": N` only warns, never blocks.
 - **Records and repair**: one record per step (locator hit, timing, URL, error code) and a failure dossier; `heal` → step-scoped patch → `patch` shows the diff → `run --resume` continues from the failed step.
+- **Export a stand-alone project**: `export <recipe> -o dir` writes a small folder another skill can carry: the validated recipe (plus recipes and page scripts it uses), `lib/` with the same run-time core (~180 KB of readable JS), `run.mjs` (JSON on stdout) and `login.mjs`. Only dependency: patchright. No CLI, batches, tasks, heal or reminders; breakpoints take their default answer.
 
 ## 📖 Commands
 
@@ -83,7 +84,7 @@ All commands print JSON on stdout and progress on stderr; see `browser-recipewri
 | Setup and self-check | `doctor` · `selfcheck` · `demo` · `demo-server` |
 | Browsers and accounts | `launch` · `close` · `sessions` · `login` · `import-login` (optional) · `accounts` |
 | Live exploration | `snapshot` · `act` · `screenshot` |
-| Recipes | `validate` · `run` · `list` · `show` · `save` · `schema` |
+| Recipes | `validate` · `run` · `list` · `show` · `save` · `schema` · `export` (stand-alone project) |
 | Breakpoints | `answer` · `pending` |
 | Task records | `task start / note / show / list / end / draft` |
 | Batches | `batch` (`--parallel`, `--resume`, `--dry-run`) |

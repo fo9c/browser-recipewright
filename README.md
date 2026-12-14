@@ -127,6 +127,20 @@ ln -s "$(pwd)/skills/browser-recipewright" ~/.claude/skills/browser-recipewright
 - 每步一条记录：命中了哪个定位器、耗时、URL、错误码。失败时自动打包现场档案（截图、页面快照、上次成功时的记录、下一步该跑的命令）。
 - `heal` 输出现场档案 → AI 写一个只针对失败步骤 id 的补丁 → `patch` 显示改动对比 → `run --resume` 从失败处续跑验证。
 
+### 8. 导出成独立小项目
+
+固定的网页任务（打开页面、取数据、返回结果）不必带上整个工具。`export` 把一个配方导出成一个可以单独运行的小文件夹，放进别的 skill 里就能用：
+
+```bash
+browser-recipewright export my/recipe -o ./my-skill/my-task
+cd my-skill/my-task && npm install     # 唯一依赖：patchright，用电脑上已装的 Chrome
+node login.mjs                         # 需要登录的网站：第一次手动登录一次
+node run.mjs --input keyword=xx        # stdout 输出一个 JSON：status / output / error
+```
+
+里面有：校验过的 `recipe.json`（它调用的子配方和页面脚本一起带上）、`lib/`（同一个执行内核：拟人化输入、等待、循环、条件、每步记录和失败档案，可直接阅读的 JS，约 180KB）、`run.mjs`、`login.mjs`、自动生成的 README。登录和运行记录都留在它自己的 `data/` 里。
+不带：命令行全集、批量多账号、任务记录、修复补丁、用量提醒、导入登录。断点在这里一律用默认答案。要改配方，在完整工具里改好再导出一次。
+
 ## ✅ 自检：确认这台电脑能正确操作浏览器
 
 `browser-recipewright selfcheck` 在本机启动一个自带的测试网页（不联网、不需要账号），用内置配方 `selfcheck/basic` 逐项检查，每项一行通过 / 失败：
@@ -162,7 +176,7 @@ ln -s "$(pwd)/skills/browser-recipewright" ~/.claude/skills/browser-recipewright
 | 环境与自检 | `doctor` · `selfcheck` · `demo` · `demo-server` |
 | 浏览器与账号 | `launch` · `close` · `sessions` · `login` · `import-login`（可选）· `accounts` |
 | 现场探索 | `snapshot`（页面大纲 + 稳定的 `[ref=…]` + 现成定位器）· `act`（试运行一步）· `screenshot` |
-| 配方 | `validate` · `run` · `list` · `show` · `save` · `schema` |
+| 配方 | `validate` · `run` · `list` · `show` · `save` · `schema` · `export`（导出独立小项目） |
 | 断点 | `answer` · `pending` |
 | 任务记录 | `task start / note / show / list / end / draft` |
 | 批量 | `batch`（`--parallel`、`--resume`、`--dry-run`） |
@@ -192,7 +206,8 @@ ln -s "$(pwd)/skills/browser-recipewright" ~/.claude/skills/browser-recipewright
 ```
 src/            TypeScript 内核：browser（启动/连接）、locator、human（拟人化输入）、engine（执行器）、
                 ask（断点）、flow（片段编排）、task（任务记录）、validate、records / events（运行记录）、
-                heal（补丁）、batch（批量）、import-login、cli
+                heal（补丁）、batch（批量）、import-login、export（导出独立小项目）、cli
+export-kit/     导出小项目用的入口（run.mjs / login.mjs）和精简替换模块
 templates/      内置配方：selfcheck/basic（自检）、demo/local-feed（离线演示），只针对本地页面
 demo-site/      本地测试页：自检页 + 离线演示站（生成的假数据）
 skills/         Skill 分发形态（SKILL.md + references）

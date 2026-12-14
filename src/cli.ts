@@ -17,7 +17,9 @@ import { patchTemplateFile } from './heal.js';
 import { runBatch } from './batch.js';
 import { usageOf } from './usage.js';
 import { buildJsonSchema } from './schema.js';
-import { checkRunDir, EVENTS_FILE, buildRunEventsJsonSchema } from './events.js';
+import { EVENTS_FILE } from './events.js';
+import { checkRunDir, buildRunEventsJsonSchema } from './run-check.js';
+import { exportProject } from './export.js';
 import { startDemoServer } from './demo.js';
 import { importLogin, listChromeProfiles, userChromeDir } from './import-login.js';
 import { checkRecipeCalls } from './flow.js';
@@ -381,6 +383,19 @@ program
     log.info(r.ok ? `✅ valid (${r.warnings.length} warning(s))` : `❌ ${r.errors.length} error(s)`);
     out({ status: r.ok ? 'ok' : 'invalid', template: p, ...r });
     if (!r.ok) process.exitCode = 2;
+  }));
+
+program
+  .command('export <template>')
+  .description('export one recipe as a small stand-alone project (recipe + run-time core + run.mjs / login.mjs; only depends on patchright)')
+  .option('-o, --out <dir>', 'folder to create (default: ./<recipe id>)')
+  .option('--name <name>', 'package name of the exported project')
+  .option('--force', 'write into a folder that is not empty (replaces the exported files, keeps data/ and node_modules/)')
+  .action(wrap(async (ref, o) => {
+    const r = exportProject(ref, { out: o.out, force: o.force, name: o.name });
+    for (const w of r.warnings) log.info(`⚠️  ${w}`);
+    log.info(`📦 exported ${r.recipe} → ${r.dir} (${r.files} files, ${Math.round(r.bytes / 1024)} KB)`);
+    out(r);
   }));
 
 program

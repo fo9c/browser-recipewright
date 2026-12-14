@@ -19,6 +19,8 @@ src/cli.ts                       commands; JSON on stdout, progress on stderr, e
         │     └── events.ts      runs/<id>/events.jsonl: the run data format viewer plugins read (docs/run-data-format.md)
         ├── browser.ts           find system Chrome, spawn with clean flags + own user-data-dir, connectOverCDP, sessions
         ├── import-login.ts      optional: copy one site's cookies from the user's own Chrome into an isolated profile
+        ├── export.ts            one recipe → stand-alone project: engine closure from dist/ + export-kit/ (run.mjs, login.mjs, lite library/validate/usage)
+        ├── run-check.ts         check a run dir against the run data format (zod; kept out of the run-time core)
         ├── heal.ts              step-scoped patches, diff, version bump, .history
         ├── batch.ts             accounts × jobs, spacing, parallel browsers, usage reminder, login skip, merged table, resume
         └── usage.ts             runs / items per site+account per day (for reminders, never blocks)
