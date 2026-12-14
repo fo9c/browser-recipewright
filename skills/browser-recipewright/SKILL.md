@@ -181,6 +181,18 @@ browser-recipewright task show                                                  
 
 Write a `batch.json` (see `references/batch.md`) and run `browser-recipewright batch batch.json`. Each account uses its own profile and gets its own run record; expired logins are skipped and listed; `--resume <batchDir>` never repeats finished jobs. Keep spacing conservative (use `remindAfter` for a daily reminder; `parallel` only when needed) and remind the human that platforms forbid coordinated inauthentic activity.
 
+## 8. Hand a fixed task to another skill
+
+When a recipe is stable and another skill only needs "open the page, get the data, return it", export it instead of depending on this whole tool:
+
+```bash
+browser-recipewright export <template> -o <dir>      # refuses invalid recipes; --force to overwrite an earlier export
+cd <dir> && npm install && node run.mjs --help       # node login.mjs once if the site needs a login
+node run.mjs --input key=value                       # stdout: {status, output, error, runDir, dossier}; exit 0/1/2/3
+```
+
+The folder carries the recipe, recipes it calls (rewritten to call by id), whitelisted page scripts, and the run-time core in `lib/`. Logins and run records stay in its own `data/`. Breakpoints there always take their default (one without a default fails), so remove or default them before exporting. To repair an exported recipe, fix it here (heal / patch / validate) and export again.
+
 ## Boundaries
 
 - Only automate accounts and data the human is allowed to use; respect site terms and rate limits.
