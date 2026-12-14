@@ -539,3 +539,46 @@ test('import-login (optional): copies one site\'s cookies from a Chrome data fol
   assert.equal(bad.json.error.code, 'IMPORT_FAILED');
   assert.match(bad.json.error.message, /Available: "/);
 });
+
+test('export: a flow becomes a stand-alone project that runs on its own and records failures', { skip }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brw-export-'));
+  const ex = await cli('export', 'tests/fragments/flow.json', '-o', dir, '--force');
+  assert.equal(ex.json.status, 'ok', ex.stdout + ex.stderr);
+  assert.deepEqual(ex.json.recipes.sort(), ['test/sc-collect', 'test/sc-next']);
+  const main = JSON.parse(fs.readFileSync(path.join(dir, 'recipe.json'), 'utf8'));
+  assert.deepEqual(main.steps.filter((s) => s.action === 'recipe').map((s) => s.recipe), ['test/sc-collect', 'test/sc-next', 'test/sc-collect']);
+  for (const f of ['run.mjs', 'login.mjs', 'README.md', 'package.json', '.gitignore', 'lib/engine.js', 'lib/project.js', 'recipes/test__sc-next.json']) assert.ok(fs.existsSync(path.join(dir, f)), f);
+  assert.ok(!fs.existsSync(path.join(dir, 'lib', 'cli.js')));
+  fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'), 'dir'); // stands in for npm install
+  // run it the way another skill would: from its own folder, no tool installed, data kept in ./data
+  const { BROWSER_RECIPEWRIGHT_HOME: _h, ...plain } = env;
+  const run = (...args) => new Promise((resolve) => {
+    const p = spawn('node', ['run.mjs', ...args], { cwd: dir, env: plain });
+    let stdout = '', stderr = '';
+    p.stdout.on('data', (d) => (stdout += d));
+    p.stderr.on('data', (d) => (stderr += d));
+    p.on('close', (code) => { let json = null; try { json = JSON.parse(stdout); } catch {} resolve({ code, json, stderr }); });
+  });
+  const missing = await run('--headless');
+  assert.equal(missing.code, 2);
+  assert.equal(missing.json.error.code, 'INPUT_INVALID');
+  const ok = await run('--headless', '--input', `base=${srv.url}`, '--out', 'result.json');
+  assert.equal(ok.code, 0, ok.stderr);
+  assert.equal(ok.json.status, 'success');
+  assert.deepEqual(ok.json.output, [{ title: '条目 1' }]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, 'result.json'), 'utf8')), ok.json.output);
+  assert.ok(ok.json.runDir.startsWith(path.join(dir, 'data', 'runs')), ok.json.runDir);
+  assert.match(ok.stderr, /pick \(ask\) answered by default/);
+  // break a locator in the exported fragment: the run fails at that step and leaves a dossier
+  const nextFile = path.join(dir, 'recipes', 'test__sc-next.json');
+  const next = JSON.parse(fs.readFileSync(nextFile, 'utf8'));
+  next.defaults.timeoutMs = 1500;
+  next.steps[0].target = [{ testid: 'no-such-link' }];
+  fs.writeFileSync(nextFile, JSON.stringify(next));
+  const bad = await run('--headless', '--input', `base=${srv.url}`);
+  assert.equal(bad.code, 1, bad.stderr);
+  assert.equal(bad.json.status, 'failed');
+  assert.equal(bad.json.error.stepId, 'go-next');
+  assert.ok(bad.json.dossier && fs.existsSync(bad.json.dossier), JSON.stringify(bad.json));
+  fs.rmSync(dir, { recursive: true, force: true });
+});

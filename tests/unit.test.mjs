@@ -319,3 +319,23 @@ test('usage is counted per site+account, per day (used for reminders only)', asy
     if (prev === undefined) delete process.env.BROWSER_RECIPEWRIGHT_HOME; else process.env.BROWSER_RECIPEWRIGHT_HOME = prev;
   }
 });
+
+test('export: the stand-alone runtime is the engine closure without zod, CLI or the user library', async () => {
+  const { runtimeFiles, importsOf, exportProject } = await import('../dist/export.js');
+  assert.deepEqual(importsOf("import fs from 'node:fs';\nimport { a } from './a.js';\nexport { b } from './b.js';\nconst c = await import('./c.js');\nimport { z } from 'zod';"), { local: ['a.js', 'b.js', 'c.js'], packages: ['zod'] });
+  const files = runtimeFiles();
+  const names = files.map((f) => f.name);
+  for (const n of ['engine.js', 'browser.js', 'human.js', 'records.js', 'flow.js']) assert.ok(names.includes(n), n);
+  for (const n of ['cli.js', 'batch.js', 'task.js', 'heal.js', 'schema.js', 'run-check.js', 'import-login.js']) assert.ok(!names.includes(n), n);
+  for (const n of ['library.js', 'validate.js', 'usage.js']) assert.match(files.find((f) => f.name === n).from, /export-kit/);
+  for (const f of files) assert.deepEqual(importsOf(fs.readFileSync(f.from, 'utf8')).packages.filter((p) => p !== 'patchright'), [], f.name);
+  // an invalid recipe is refused, and so is a non-empty folder without --force
+  assert.throws(() => exportProject('tests/fixtures-broken.json', { out: fs.mkdtempSync(path.join(os.tmpdir(), 'brw-x-')) }), /error\(s\)/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brw-x-'));
+  fs.writeFileSync(path.join(dir, 'keep.txt'), 'x');
+  assert.throws(() => exportProject('tests/fragments/sc-next.json', { out: dir }), /not empty/);
+  const r = exportProject('tests/fragments/sc-next.json', { out: dir, force: true });
+  assert.ok(fs.existsSync(path.join(dir, 'keep.txt')));
+  assert.match(JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).dependencies.patchright, /^\d+\.\d+\.\d+$/, 'patchright pinned to an exact version');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
