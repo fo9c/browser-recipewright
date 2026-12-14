@@ -167,7 +167,8 @@ test('run data format: recorder writes run.json + events.jsonl that pass check-r
   const os = await import('node:os');
   const path = await import('node:path');
   const { RunRecorder } = await import('../dist/records.js');
-  const { checkRunDir, readEvents, stepOutline } = await import('../dist/events.js');
+  const { readEvents, stepOutline } = await import('../dist/events.js');
+  const { checkRunDir } = await import('../dist/run-check.js');
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'brw-fmt-'));
   try {
     const rec = new RunRecorder('demo/unit', base);
@@ -208,7 +209,7 @@ test('run data format: unknown event types and extra fields are allowed (forward
   const os = await import('node:os');
   const path = await import('node:path');
   const { RunRecorder } = await import('../dist/records.js');
-  const { checkRunDir } = await import('../dist/events.js');
+  const { checkRunDir } = await import('../dist/run-check.js');
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'brw-fmt-'));
   try {
     const rec = new RunRecorder('demo/unit', base);

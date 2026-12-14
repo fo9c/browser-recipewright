@@ -18,7 +18,7 @@ import { RunRecorder, StepRecord, ERROR_HINTS, errorCategory, lastSuccessFor, lo
 import { checkSchema } from './jsonschema.js';
 import { loadScriptCode, hostMatches } from './scripts.js';
 import { validateTemplate } from './validate.js';
-import { appendTargets } from './schema.js';
+import { appendTargets } from './steps.js';
 import { coerceAnswer, readPendingAsk, ASK_FILE, type PendingAsk } from './ask.js';
 import { recordUsage, itemsOf } from './usage.js';
 import { resolveRecipe, checkRecipeCalls, MAX_RECIPE_DEPTH } from './flow.js';
