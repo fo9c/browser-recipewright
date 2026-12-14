@@ -1,0 +1,3 @@
+node_modules/
+# logins and run records of this machine: never commit them
+data/
