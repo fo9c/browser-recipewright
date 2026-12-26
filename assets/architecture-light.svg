@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" fill="none">
+  <defs>
+    <pattern id="gridArch-light" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E6ECF5" stroke-width="0.9"/>
+    </pattern>
+    <marker id="arr-indigo-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-cyan-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-emerald-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-rose-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1198" height="508" rx="18" fill="#FAFBFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="506" rx="17" fill="url(#gridArch-light)" opacity="0.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">How browser-recipewright Works</text>
+  <text x="36" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Split routine DOM execution from LLM reasoning — keep speed, auditability, and AI judgment in one loop.</text>
+  <rect x="944" y="26" width="220" height="28" rx="8" fill="rgba(5, 150, 105, 0.09)" stroke="rgba(5, 150, 105, 0.28)" stroke-width="1"/>
+  <text x="1054" y="44" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#059669">Executor requires 0 API keys</text>
+
+  <!-- TOP ROW: 4 Main Stages -->
+  <!-- Stage 1: Agent Explores -->
+  <rect x="36" y="96" width="248" height="176" rx="14" fill="#FFFFFF" stroke="rgba(79, 70, 229, 0.25)" stroke-width="1.4"/>
+  <rect x="52" y="112" width="116" height="22" rx="6" fill="rgba(79, 70, 229, 0.08)"/>
+  <text x="110" y="127" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4F46E5">STAGE 1 · AGENT</text>
+  <text x="52" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Explore Once</text>
+  <text x="52" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Claude Code / Codex inspects</text>
+  <text x="52" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">the page live and drafts steps.</text>
+  <rect x="52" y="216" width="216" height="40" rx="8" fill="#F4F7FB" stroke="#E8EEF5" stroke-width="1"/>
+  <text x="64" y="233" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#4F46E5">snapshot · act · task draft</text>
+  <text x="64" y="249" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">stable [ref=…] + locators</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="288" y1="184" x2="328" y2="184" stroke="#4F46E5" stroke-width="2" marker-end="url(#arr-indigo-light)"/>
+
+  <!-- Stage 2: Declarative Recipe -->
+  <rect x="334" y="96" width="248" height="176" rx="14" fill="#FFFFFF" stroke="rgba(2, 132, 199, 0.25)" stroke-width="1.4"/>
+  <rect x="350" y="112" width="122" height="22" rx="6" fill="rgba(2, 132, 199, 0.08)"/>
+  <text x="411" y="127" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7">STAGE 2 · RECIPE</text>
+  <text x="350" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Declarative JSON</text>
+  <text x="350" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Human-readable, git-diffable,</text>
+  <text x="350" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">statically validated pre-run.</text>
+  <rect x="350" y="216" width="216" height="40" rx="8" fill="#F4F7FB" stroke="#E8EEF5" stroke-width="1"/>
+  <text x="362" y="233" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#0284C7">21 actions + if/forEach/flow</text>
+  <text x="362" y="249" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">validate · Zod · domain lock</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="586" y1="184" x2="626" y2="184" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-cyan-light)"/>
+
+  <!-- Stage 3: Real Chrome Executor -->
+  <rect x="632" y="96" width="268" height="176" rx="14" fill="#FFFFFF" stroke="rgba(5, 150, 105, 0.28)" stroke-width="1.8"/>
+  <rect x="648" y="112" width="144" height="22" rx="6" fill="rgba(5, 150, 105, 0.09)"/>
+  <text x="720" y="127" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">STAGE 3 · 0 TOKENS</text>
+  <text x="648" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Real Chrome Replay</text>
+  <text x="648" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Isolated profiles over CDP.</text>
+  <text x="648" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Bezier mouse + jittered typing.</text>
+  <rect x="648" y="216" width="236" height="40" rx="8" fill="#F4F7FB" stroke="#E8EEF5" stroke-width="1"/>
+  <text x="660" y="233" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#059669">patchright · isTrusted: true</text>
+  <text x="660" y="249" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">batch --parallel N · handoff</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="904" y1="184" x2="942" y2="184" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald-light)"/>
+
+  <!-- Stage 4: Outputs -->
+  <rect x="948" y="96" width="216" height="176" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.4"/>
+  <rect x="964" y="112" width="106" height="22" rx="6" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="1017" y="127" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#475569">STAGE 4 · DATA</text>
+  <text x="964" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Structured Output</text>
+  <text x="964" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Schema-checked JSON,</text>
+  <text x="964" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">CSV, &amp; full event stream.</text>
+  <rect x="964" y="216" width="184" height="40" rx="8" fill="#F4F7FB" stroke="#E8EEF5" stroke-width="1"/>
+  <text x="976" y="233" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#0F172A">output.json · merged.csv</text>
+  <text x="976" y="249" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">events.jsonl → viewers</text>
+
+  <!-- Vertical Connectors to Bottom Feedback Loops -->
+  <!-- Breakpoint connector: Stage 3 -> orthogonal elbow left -> AI Breakpoint card, and back up to Stage 1 -->
+  <path d="M 696 272 L 696 298 L 418 298 L 418 320" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber-light)"/>
+  <path d="M 160 326 L 160 280" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber-light)"/>
+  <!-- Heal connector from Stage 3 straight down into Surgical Self-Heal -->
+  <path d="M 790 272 L 790 320" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-rose-light)"/>
+  <!-- Export connector from Stage 4 down into Standalone Export -->
+  <path d="M 1056 272 L 1056 320" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-indigo-light)"/>
+
+  <!-- BOTTOM ROW: 3 Power Loops -->
+  <!-- Loop A: ask Breakpoint -->
+  <rect x="36" y="326" width="444" height="150" rx="14" fill="#FFFFFF" stroke="rgba(217, 119, 6, 0.28)" stroke-width="1.4"/>
+  <rect x="54" y="344" width="176" height="22" rx="6" fill="rgba(217, 119, 6, 0.09)"/>
+  <text x="142" y="359" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#D97706">⏸ AI BREAKPOINT · EXIT 4</text>
+  <text x="54" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Judgment stays with the Agent</text>
+  <text x="54" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">An ask step pauses with Chrome left live on the page and hands</text>
+  <text x="54" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">structured data to your Agent. Answer once → same run resumes.</text>
+  <text x="54" y="458" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#D97706">browser-recipewright answer &lt;runDir&gt; --value "[0,3]"</text>
+
+  <!-- Loop B: Surgical Self-Heal -->
+  <rect x="502" y="326" width="388" height="150" rx="14" fill="#FFFFFF" stroke="rgba(225, 29, 72, 0.25)" stroke-width="1.4"/>
+  <rect x="520" y="344" width="166" height="22" rx="6" fill="rgba(225, 29, 72, 0.08)"/>
+  <text x="603" y="359" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#E11D48">🩹 SURGICAL SELF-HEAL</text>
+  <text x="520" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Fix only the broken step</text>
+  <text x="520" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Failures save a dossier (screenshot + DOM snapshot +</text>
+  <text x="520" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">last good run). AI patches 1 step id → resumes cleanly.</text>
+  <text x="520" y="458" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#E11D48">heal → patch --write → run --resume</text>
+
+  <!-- Loop C: Export Standalone -->
+  <rect x="912" y="326" width="252" height="150" rx="14" fill="#FFFFFF" stroke="rgba(79, 70, 229, 0.25)" stroke-width="1.4"/>
+  <rect x="930" y="344" width="154" height="22" rx="6" fill="rgba(79, 70, 229, 0.08)"/>
+  <text x="1007" y="359" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4F46E5">📦 STANDALONE EXPORT</text>
+  <text x="930" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Ship as a 180KB folder</text>
+  <text x="930" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Bundle recipe + engine core</text>
+  <text x="930" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">into any other Agent Skill.</text>
+  <text x="930" y="458" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#4F46E5">export my/recipe -o ./task</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" fill="none">
+  <rect x="1" y="1" width="1198" height="348" rx="18" fill="#FAFBFD" stroke="#DCE3EE" stroke-width="1.5"/>
+
+  <!-- LEFT CARD: Surgical Self-Heal -->
+  <rect x="26" y="24" width="562" height="302" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+  <rect x="46" y="44" width="154" height="22" rx="6" fill="rgba(225, 29, 72, 0.08)"/>
+  <text x="123" y="59" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#E11D48">SURGICAL SELF-HEAL</text>
+  <text x="46" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Site changed? Repair 1 step, resume.</text>
+  <text x="46" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Failures bundle screenshot, DOM snapshot &amp; last-good trace into a dossier.</text>
+
+  <!-- Diff Box -->
+  <rect x="46" y="132" width="522" height="136" rx="10" fill="#F4F7FB" stroke="#E8EEF5" stroke-width="1"/>
+  <text x="62" y="155" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#64748B">$ browser-recipewright patch search/feed fix.json --write</text>
+  <rect x="56" y="166" width="502" height="24" rx="4" fill="rgba(225, 29, 72, 0.08)"/>
+  <text x="66" y="182" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#E11D48">-  "target": [{ "testid": "old-submit-btn" }]</text>
+  <rect x="56" y="194" width="502" height="24" rx="4" fill="rgba(5, 150, 105, 0.09)"/>
+  <text x="66" y="210" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#059669">+  "target": [{ "testid": "post-submit-v2" }, { "role": "button" }]</text>
+  <text x="62" y="240" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">version: 0.1.0 → 0.1.1 (previous archived in .history/)</text>
+  <text x="62" y="258" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#059669">✓ run --resume runs/latest  →  resumed at step 4 · passed</text>
+
+  <!-- Footer Pills -->
+  <rect x="46" y="282" width="160" height="26" rx="7" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="126" y="299" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#475569">Step-scoped diff only</text>
+  <rect x="218" y="282" width="164" height="26" rx="7" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="300" y="299" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#475569">Auto .history backup</text>
+  <rect x="394" y="282" width="174" height="26" rx="7" fill="rgba(5, 150, 105, 0.09)" stroke="rgba(5, 150, 105, 0.28)" stroke-width="1"/>
+  <text x="481" y="299" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#059669">0 completed work lost</text>
+
+  <!-- RIGHT CARD: Export Standalone -->
+  <rect x="612" y="24" width="562" height="302" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+  <rect x="632" y="44" width="166" height="22" rx="6" fill="rgba(79, 70, 229, 0.08)"/>
+  <text x="715" y="59" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4F46E5">STANDALONE EXPORT</text>
+  <text x="632" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Compile a recipe into a 180KB folder.</text>
+  <text x="632" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Drop fixed web tasks straight into another Agent Skill — no full CLI needed.</text>
+
+  <!-- Tree Box -->
+  <rect x="632" y="132" width="522" height="136" rx="10" fill="#F4F7FB" stroke="#E8EEF5" stroke-width="1"/>
+  <text x="648" y="155" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#64748B">$ browser-recipewright export demo/local-feed -o ./my-task</text>
+  <text x="648" y="178" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#4F46E5">my-task/</text>
+  <text x="648" y="198" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">├── recipe.json        </text>
+  <text x="844" y="198" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#64748B"># validated recipe + sub-recipes</text>
+  <text x="648" y="218" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#0284C7">├── lib/               </text>
+  <text x="844" y="218" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#64748B"># readable JS engine (~180 KB)</text>
+  <text x="648" y="238" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#059669">├── run.mjs / login.mjs</text>
+  <text x="844" y="238" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#64748B"># JSON on stdout, self-contained</text>
+  <text x="648" y="258" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#475569">└── data/              </text>
+  <text x="844" y="258" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#64748B"># isolated Chrome profile &amp; logs</text>
+
+  <!-- Footer Pills -->
+  <rect x="632" y="282" width="166" height="26" rx="7" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="715" y="299" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#475569">Only dep: patchright</text>
+  <rect x="810" y="282" width="164" height="26" rx="7" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <text x="892" y="299" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#475569">Uses system Chrome</text>
+  <rect x="986" y="282" width="168" height="26" rx="7" fill="rgba(79, 70, 229, 0.08)" stroke="rgba(79, 70, 229, 0.25)" stroke-width="1"/>
+  <text x="1070" y="299" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4F46E5">Skill-ready drop-in</text>
+</svg>

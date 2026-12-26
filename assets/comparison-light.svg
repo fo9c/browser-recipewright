@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" fill="none">
+  <rect x="1" y="1" width="1198" height="428" rx="18" fill="#FAFBFD" stroke="#DCE3EE" stroke-width="1.5"/>
+
+  <!-- Left Panel: LLM Calls Across 100 Repeat Runs -->
+  <text x="38" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Why not ask an LLM on every click?</text>
+  <text x="38" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Architectural LLM call profile for a 15-step workflow run 100 times (e.g. daily monitoring or batch collection)</text>
+
+  <!-- Bar Card 1: Pure LLM Browser Agent -->
+  <rect x="38" y="92" width="538" height="106" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="58" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Pure LLM Browser Agent (per-step reasoning)</text>
+  <text x="556" y="120" text-anchor="end" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#E11D48">1,500 LLM turns</text>
+  <rect x="58" y="136" width="498" height="22" rx="7" fill="#E6ECF5"/>
+  <rect x="58" y="136" width="498" height="22" rx="7" fill="#E11D48" opacity="0.88"/>
+  <text x="70" y="151" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">15 steps × 100 runs · screenshots + DOM tokens every step</text>
+  <text x="58" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Re-discovers the same selectors 100× · slow, flaky, burns API budget</text>
+
+  <!-- Bar Card 2: browser-recipewright (with 1 ask breakpoint) -->
+  <rect x="38" y="212" width="538" height="92" rx="14" fill="#FFFFFF" stroke="rgba(217, 119, 6, 0.28)" stroke-width="1.2"/>
+  <text x="58" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">browser-recipewright (with 1 ask breakpoint / run)</text>
+  <text x="556" y="240" text-anchor="end" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#D97706">~101 LLM turns</text>
+  <rect x="58" y="256" width="498" height="22" rx="7" fill="#E6ECF5"/>
+  <rect x="58" y="256" width="42" height="22" rx="7" fill="#D97706"/>
+  <text x="112" y="271" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#D97706">1 explore + 1 judgment call per run (93% fewer turns)</text>
+  <text x="58" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Chrome handles navigation, scrolling &amp; extraction; AI only decides what matters</text>
+
+  <!-- Bar Card 3: browser-recipewright (pure recipe replay) -->
+  <rect x="38" y="318" width="538" height="86" rx="14" fill="#FFFFFF" stroke="rgba(5, 150, 105, 0.28)" stroke-width="1.6"/>
+  <text x="58" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">browser-recipewright (fixed recipe replay)</text>
+  <text x="556" y="346" text-anchor="end" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">0 replay LLM turns</text>
+  <rect x="58" y="362" width="498" height="22" rx="7" fill="#E6ECF5"/>
+  <rect x="58" y="362" width="12" height="22" rx="6" fill="#059669"/>
+  <text x="82" y="377" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#059669">Explore once → 0 tokens on runs #2 through #100</text>
+
+  <!-- Right Panel: Capability Matrix Card -->
+  <rect x="602" y="92" width="560" height="312" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="624" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Paradigm Comparison</text>
+
+  <!-- Column Headers -->
+  <g font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748B">
+    <text x="624" y="152">CAPABILITY</text>
+    <text x="814" y="152" text-anchor="middle">LLM AGENT</text>
+    <text x="900" y="152" text-anchor="middle">CLASSIC RPA</text>
+    <text x="984" y="152" text-anchor="middle">PLAYWRIGHT</text>
+    <text x="1094" y="152" text-anchor="middle" fill="#4F46E5">RECIPEWRIGHT</text>
+  </g>
+  <line x1="620" y1="164" x2="1144" y2="164" stroke="#E8EEF5" stroke-width="1"/>
+
+  <!-- Highlight Column for Recipewright -->
+  <rect x="1038" y="136" width="112" height="254" rx="10" fill="rgba(79, 70, 229, 0.08)" stroke="rgba(79, 70, 229, 0.25)" stroke-width="1"/>
+
+  <!-- Rows -->
+  
+      <text x="624" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">AI authors workflow</text>
+      <text x="814" y="192" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Live only</text>
+      <text x="900" y="192" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Manual</text>
+      <text x="984" y="192" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Hand-coded</text>
+      <text x="1094" y="192" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">JSON Recipe</text>
+      <line x1="620" y1="205" x2="1144" y2="205" stroke="#E8EEF5" stroke-width="1"/>
+    
+      <text x="624" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">0-token repeat runs</text>
+      <text x="814" y="227" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#E11D48">✗</text>
+      <text x="900" y="227" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#059669">✓</text>
+      <text x="984" y="227" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#059669">✓</text>
+      <text x="1094" y="227" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">✓</text>
+      <line x1="620" y1="240" x2="1144" y2="240" stroke="#E8EEF5" stroke-width="1"/>
+    
+      <text x="624" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Mid-run AI judgment</text>
+      <text x="814" y="262" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#059669">✓</text>
+      <text x="900" y="262" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#E11D48">✗</text>
+      <text x="984" y="262" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#E11D48">✗</text>
+      <text x="1094" y="262" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">✓ ask</text>
+      <line x1="620" y1="275" x2="1144" y2="275" stroke="#E8EEF5" stroke-width="1"/>
+    
+      <text x="624" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Static pre-run check</text>
+      <text x="814" y="297" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#E11D48">✗</text>
+      <text x="900" y="297" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Opaque</text>
+      <text x="984" y="297" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Code review</text>
+      <text x="1094" y="297" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">✓ Schema</text>
+      <line x1="620" y1="310" x2="1144" y2="310" stroke="#E8EEF5" stroke-width="1"/>
+    
+      <text x="624" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Site-change repair</text>
+      <text x="814" y="332" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Re-reason</text>
+      <text x="900" y="332" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Re-record</text>
+      <text x="984" y="332" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Edit code</text>
+      <text x="1094" y="332" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">✓ 1-step</text>
+      <line x1="620" y1="345" x2="1144" y2="345" stroke="#E8EEF5" stroke-width="1"/>
+    
+      <text x="624" y="367" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Real Chrome + human</text>
+      <text x="814" y="367" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Varies</text>
+      <text x="900" y="367" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">Varies</text>
+      <text x="984" y="367" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#475569">DIY</text>
+      <text x="1094" y="367" text-anchor="middle" font-family="'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#059669">✓ Built-in</text>
+      
+    
+</svg>

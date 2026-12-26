@@ -33,8 +33,9 @@
     "schema",
     "skills",
     "demo-site",
+    "assets",
     "README.md",
-    "README.en.md",
+    "README.zh-CN.md",
     "docs",
     "LICENSE",
     "NOTICE"
